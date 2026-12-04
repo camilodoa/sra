@@ -4,7 +4,6 @@ Sra is a spiking neural network reinforcement learning agent that exists in your
 Following [Ra](https://github.com/camilodoa/ra) (Q-learning) and [Dra](https://github.com/camilodoa/dra) (deep Q-learning),
 Sra navigates toward the center of the page using a **Leaky Integrate-and-Fire (LIF)** spiking neural network trained online with **Reward-Modulated Spike-Timing-Dependent Plasticity (R-STDP)** in `math.js`.
 
-## How It Works
 
 1. **Sensory encoding**: The signed `(dx, dy)` distance from Sra to the center is compressed into 4 non-negative ON/OFF receptor firing rates (`+x`, `-x`, `+y`, `-y`) using `min(1, (|d| / 220)^0.7)` and converted into Poisson spike trains over 25 simulation timesteps per decision. Far from the center, strong input rates trigger vigorous bursts; close to the center, firing tapers off naturally for finer hops.
 2. **Spiking reservoir**: A sparse excitatory/inhibitory hidden layer (`4 -> 20`) integrates input spikes and emits binary spikes whenever a neuron's membrane potential crosses `vTh`.
